@@ -11,3 +11,8 @@
 <!-- FAQ and organization structured data -->
 {% include faq-jsonld.html %}
 {% include organization-jsonld.html %}
+
+<!-- Language alternates: list them in the page front matter as `alternates: [{lang, url}]` -->
+{%- for alternate in page.alternates %}
+<link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.url | absolute_url }}" />
+{%- endfor %}
