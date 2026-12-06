@@ -1,9 +1,10 @@
-<!-- imageMapResizer -->
-<script type="text/javascript" src="{{ '/assets/js/vendor/imageMapResizer.min.js' | absolute_url }}"></script>
+<!-- imageMapResizer (deferred; pages call imageMapResize() after load) -->
+<script defer src="{{ '/assets/js/vendor/imageMapResizer.min.js' | absolute_url }}"></script>
 
-<!-- lightbox -->
-<link href="{{ '/assets/3pp/lightbox/css/lightbox.css' | absolute_url }}" rel="stylesheet" />
-<script type="text/javascript" src="{{ '/assets/3pp/lightbox/js/lightbox-plus-jquery.js' | absolute_url }}"></script>
+<!-- lightbox: dependency-free native <dialog> viewer (replaces lightbox2 + jQuery) -->
+<link rel="stylesheet" href="{{ '/assets/css/lightbox-native.css' | absolute_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ '/assets/css/lightbox-native.css' | absolute_url }}"></noscript>
+<script defer src="{{ '/assets/js/vendor/lightbox-native.js' | absolute_url }}"></script>
 
 <!-- Breadcrumb structured data -->
 {% include breadcrumbs-jsonld.html %}
